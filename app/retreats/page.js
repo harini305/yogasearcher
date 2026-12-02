@@ -1,0 +1,21 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+
+const features = [
+  { title: 'An inspiring place', text: 'A Landes farm between nature and ocean, designed for disconnection and reconnection with yourself.', image: 'retreat-place' },
+  { title: 'Teachers, all year round', text: 'A variety of stays organised by passionate teachers from all over Europe, with practices for different levels.', image: 'retreat-teachers' },
+  { title: 'A complete experience', text: 'Yoga, comfortable accommodation and vegetarian meals. Everything is designed to nourish body and mind.', image: 'retreat-experience' },
+];
+const faqs = [
+  ['Who can join a retreat?', 'Our retreats welcome beginners and advanced practitioners. Teachers adapt sessions to the participants’ levels.'],
+  ['What styles of yoga are taught?', 'It depends on the teachers hosting each stay. You will often find Hatha, Vinyasa, Yin and restorative yoga.'],
+  ['What should I bring?', 'Comfortable practice clothing and seasonal travel essentials. Yoga equipment and meals are included.'],
+  ['How does booking work?', 'Send an enquiry for the retreat that interests you. A deposit confirms your place; the balance is due no later than the day before the retreat.'],
+];
+
+export default function RetreatsPage() {
+  const [active, setActive] = useState(0);
+  const [faq, setFaq] = useState(0);
+  return <div className="inner-page retreats-page"><section className="page-intro"><div className="container"><h1>Retreat into<br/><span>nature.</span></h1><p>Yoga, rest and shared moments between the Landes forest and the ocean.</p></div></section><section className="retreat-explorer section"><div className="container retreat-explorer__grid"><div className="retreat-explorer__image"><img key={features[active].image} src={`/images/${features[active].image}.webp`} alt={features[active].title} /></div><div className="retreat-explorer__list">{features.map((feature, index) => <button key={feature.title} className={active === index ? 'active' : ''} onClick={() => setActive(index)}><h2>{feature.title}</h2><p>{feature.text}</p></button>)}</div></div></section><section className="retreat-included section"><div className="container"><div className="section-heading"><h2>Everything you need to slow down.</h2></div><div className="included-grid"><div><h3>Practice</h3><p>Gentle or dynamic sessions shaped by each visiting teacher.</p></div><div><h3>Stay</h3><p>Comfortable accommodation at our peaceful Landes farm.</p></div><div><h3>Nourish</h3><p> flavourful vegetarian meals shared with the group.</p></div><div><h3>Reconnect</h3><p>Free time, ocean air and space away from daily demands.</p></div></div></div></section><section className="retreat-faq section"><div className="container faq-grid"><div className="faq-panel"><h2>Before you pack your mat.</h2><p>A few useful answers for your stay in the Southwest.</p><img src="/images/retreat-teachers.webp" alt="Retreat setting" loading="lazy" /></div><div className="accordion">{faqs.map(([question, answer], index) => <div className={`accordion-item ${faq === index ? 'open' : ''}`} key={question}><button onClick={() => setFaq(faq === index ? -1 : index)} aria-expanded={faq === index}><span>{question}</span><span>{faq === index ? '−' : '+'}</span></button><div className="accordion-answer"><p>{answer}</p></div></div>)}</div></div></section><section className="retreat-cta fit-footer"><div className="retreat-cta__content"><h2>Make space for yourself.</h2><p>Tell us when you would like to come and what kind of practice you are looking for.</p><div className="retreat-cta__details"><span><strong>Practice your way</strong>Sessions adapted to different levels</span><span><strong>Travel light</strong>Yoga equipment and meals included</span><span><strong>Come as you are</strong>Beginners and experienced yogis welcome</span></div><Link href="/contact?topic=retreat" prefetch={false} className="button button--light">Enquire about a retreat</Link></div><div className="retreat-cta__media"><img src="/images/retreat-place.webp" alt="Landes retreat farm" loading="lazy" /><img src="/images/retreat-experience.webp" alt="Vegetarian meals shared at the retreat" loading="lazy" /></div></section></div>;
+}

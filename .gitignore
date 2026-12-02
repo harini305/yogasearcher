@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+.source/
+.skill-reference/
+docs/
+source-assets/
+original-assets/
+.env*
+!.env.example
+*.log

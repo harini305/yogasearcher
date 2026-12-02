@@ -1,0 +1,10 @@
+'use client';
+import Link from 'next/link';
+import { useCart } from '@/components/CartProvider';
+import { formatPrice } from '@/lib/data';
+
+export default function CartPage() {
+  const { items, total, update } = useCart();
+  const order = items.map(item => `${item.name} — size ${item.size} — ${item.quantity} × ${formatPrice(item.price)}`).join('\n');
+  return <div className="inner-page cart-page"><section className="cart-review fit-footer"><div className="container"><div className="section-heading section-heading--row"><h1>Your bag</h1><Link href="/shop" prefetch={false} className="text-link">Continue shopping</Link></div>{items.length === 0 ? <div className="cart-empty-page"><img src="/images/leggings.webp" alt="Yoga Searcher leggings" /><div><h2>Nothing here yet.</h2><p>Find soft, natural pieces for your next practice.</p><Link href="/shop" prefetch={false} className="button">Explore the collection</Link></div></div> : <div className="cart-review__grid"><div className="cart-review__items">{items.map(item => <div className="cart-review__item" key={`${item.slug}-${item.size}`}><img src={`/images/${item.image}.webp`} alt={item.name} /><div><h2>{item.name}</h2><p>{item.type} · {item.color} · Size {item.size}</p><div className="quantity"><button onClick={() => update(item.slug, item.size, item.quantity - 1)}>−</button><span>{item.quantity}</span><button onClick={() => update(item.slug, item.size, item.quantity + 1)}>+</button></div></div><strong>{formatPrice(item.price * item.quantity)}</strong></div>)}</div><aside className="order-summary"><h2>Order summary</h2><div><span>Subtotal</span><strong>{formatPrice(total)}</strong></div><p>Taxes included. Delivery calculated separately.</p><a className="button button--full" href={`mailto:sav@yogasearcher.com?subject=${encodeURIComponent('Order enquiry')}&body=${encodeURIComponent(`${order}\n\nSubtotal: ${formatPrice(total)}`)}`}>Enquire about this order</a><small>This redesigned demo does not process payments. Your email app will open with the bag details.</small></aside></div>}</div></section></div>;
+}

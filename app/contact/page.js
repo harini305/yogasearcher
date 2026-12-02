@@ -1,0 +1,9 @@
+'use client';
+import { useState } from 'react';
+
+export default function ContactPage() {
+  const [form, setForm] = useState({ name: '', email: '', topic: 'Order & delivery', message: '' });
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const mailto = `mailto:sav@yogasearcher.com?subject=${encodeURIComponent(`${form.topic} — ${form.name || 'Website enquiry'}`)}&body=${encodeURIComponent(`${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`)}`;
+  return <div className="inner-page contact-page"><section className="contact-section fit-footer"><div className="container contact-grid"><div className="contact-panel"><h1>Let’s talk.</h1><p>Questions about an order, your size or a retreat? Send us a note and your email app will open with everything ready.</p><div className="contact-direct"><span>Customer care</span><a href="mailto:sav@yogasearcher.com">sav@yogasearcher.com</a></div><img src="/images/retreat-experience.webp" alt="A peaceful moment at Yoga Searcher" /></div><form className="contact-form" onSubmit={e => { e.preventDefault(); window.location.href = mailto; }}><label>Your name<input name="name" value={form.name} onChange={update} required autoComplete="name" /></label><label>Email address<input type="email" name="email" value={form.email} onChange={update} required autoComplete="email" /></label><label>What can we help with?<select name="topic" value={form.topic} onChange={update}><option>Order & delivery</option><option>Size advice</option><option>Yoga retreat</option><option>Something else</option></select></label><label>Your message<textarea name="message" value={form.message} onChange={update} required rows="5" /></label><button className="button button--full" type="submit">Open email to send</button><p className="form-note">No information is stored on this website.</p></form></div></section></div>;
+}
